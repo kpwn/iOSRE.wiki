@@ -6,6 +6,8 @@ It is speculated that checks are enforced by either the SEP or the Secure Monito
 Current attempts to bypass KPP actually avoid it entirely and were demonstrated in Pangu9. 
 The general idea is not to patch __TEXT, but rather data structures. 
 
-In particular, Pangu9 replaced hooks in AMFI's policy to either disable or alter the checks. 
+In particular, Pangu9 replaced hooks in AMFI's MAC policy to either disable or alter the checks. 
+
+This technique has been mitigated in iOS 9.2 by moving MAC policies in __const.
 
 LwVM::_mapForIO patches on the other hand are applied by actually unprotecting the root partition in the partition structure rather than by patching the protection check out. This can be done by finding the LwVM manager, which contains an array of pointers to partition structures. To find the LwVM manager, take a look at a LightweightVolumeManagerUserClient object.
